@@ -1,0 +1,96 @@
+# Survival Trader Configuration
+app:
+  name: "SurvivalTrader"
+  version: "1.0.0"
+  mode: "live"
+  max_generations: 1000
+  population_size: 20
+
+capital:
+  initial: 100000
+  min_survival: 50000
+  profit_share: 0.2
+  max_leverage: 1.0
+
+evolution:
+  mutation_rate: 0.1
+  crossover_rate: 0.7
+  elite_size: 2
+  tournament_size: 3
+  fitness_window: 20
+  min_trades_for_fitness: 10
+
+trading:
+  max_positions: 3
+  max_daily_trades: 10
+  max_daily_loss_pct: 3
+  max_position_pct: 20
+  stop_loss_pct: 1.5
+  target_pct: 3.0
+  trailing_stop_pct: 1.0
+  min_hold_minutes: 15
+  max_hold_hours: 6
+  allowed_symbols: []
+  min_volume: 100000
+  min_price: 50
+  max_price: 5000
+
+genome:
+  entry_signals:
+    - name: "rsi_oversold"
+      weight: 0.2
+      params: { period: 14, threshold: 35 }
+    - name: "macd_crossover"
+      weight: 0.2
+      params: { fast: 12, slow: 26, signal: 9 }
+    - name: "bollinger_squeeze"
+      weight: 0.15
+      params: { period: 20, std: 2 }
+    - name: "volume_breakout"
+      weight: 0.15
+      params: { period: 20, multiplier: 2 }
+    - name: "momentum"
+      weight: 0.15
+      params: { period: 10, threshold: 1.5 }
+    - name: "vwap_reclaim"
+      weight: 0.15
+      params: { lookback: 5 }
+
+  exit_signals:
+    - name: "stop_loss"
+      weight: 0.4
+      params: { pct: 1.5 }
+    - name: "take_profit"
+      weight: 0.3
+      params: { pct: 3.0 }
+    - name: "trailing_stop"
+      weight: 0.2
+      params: { pct: 1.0 }
+    - name: "time_exit"
+      weight: 0.1
+      params: { max_hours: 6 }
+
+  risk_genes:
+    - name: "position_sizing"
+      weight: 0.3
+      params: { method: "fixed_risk", risk_pct: 2 }
+    - name: "max_positions"
+      weight: 0.2
+      params: { max: 3 }
+    - name: "daily_loss_limit"
+      weight: 0.3
+      params: { max_pct: 3 }
+    - name: "correlation_filter"
+      weight: 0.2
+      params: { max_corr: 0.7 }
+
+market:
+  open: "09:15"
+  close: "15:30"
+  no_trade_after: "14:45"
+  square_off: "15:15"
+
+data:
+  lookback_days: 60
+  timeframe: "5min"
+  update_interval: 60
